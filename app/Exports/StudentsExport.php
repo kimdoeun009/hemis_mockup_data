@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Exports;
+
+use Maatwebsite\Excel\Concerns\FromArray;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+
+class StudentsExport implements FromArray, WithHeadings
+{
+    protected $rows;
+
+    public function __construct(array $rows)
+    {
+        $this->rows = $rows;
+    }
+
+    public function array(): array
+    {
+        return $this->rows;
+    }
+
+    public function headings(): array
+    {
+        return [
+            'ID',
+            'First Name',
+            'Last Name',
+            'Gender',
+            'Date of Birth',
+            'Email',
+            'Phone',
+            'Program',
+            'Year',
+            'Status'
+        ];
+    }
+}
